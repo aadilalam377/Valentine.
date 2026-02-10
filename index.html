@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+<style>
+body{
+  background:#ffe6eb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:Arial, sans-serif;
+  text-align:center;
+}
+.box{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+button{
+  margin:10px;
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+#no{
+  background:#ccc;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2 id="msg">Will you be my Valentine, <b>Baby</b>? 💖</h2>
+  <button id="yes" onclick="yesClicked()">YES</button>
+  <button id="no" onclick="noClicked()">NO</button>
+</div>
+
+<script>
+let count = 0;
+let messages = [
+  "Please maan jao 🥺",
+  "Baby please 💔",
+  "Main mar jaunga 😭",
+  "Dekho main mar gaya ☠️",
+  "This is my ghost 👻"
+];
+
+function noClicked(){
+  if(count < messages.length){
+    document.getElementById("msg").innerHTML = messages[count];
+    count++;
+    let yesBtn = document.getElementById("yes");
+    yesBtn.style.fontSize = (18 + count*8) + "px";
+    yesBtn.style.padding = (12 + count*3) + "px " + (25 + count*6) + "px";
+  }
+}
+
+function yesClicked(){
+  document.body.innerHTML =
+    "<h1 style='color:#ff4d6d'>Yayyy 💖 Baby said YES! 🥰</h1>";
+}
+</script>
+
+</body>
+</html>
